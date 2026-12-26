@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Blog on Mind in the Wind</title>
+    <link>https://runzhen.github.io/en/posts/</link>
+    <description>Recent content in Blog on Mind in the Wind</description>
+    <image>
+      <title>Mind in the Wind</title>
+      <url>https://runzhen.github.io/%3Clink%20or%20path%20of%20image%20for%20opengraph,%20twitter-cards%3E</url>
+      <link>https://runzhen.github.io/%3Clink%20or%20path%20of%20image%20for%20opengraph,%20twitter-cards%3E</link>
+    </image>
+    <generator>Hugo</generator>
+    <language>en</language>
+    <lastBuildDate>Sat, 05 Nov 2022 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://runzhen.github.io/en/posts/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Play with Hackintosh!</title>
+      <link>https://runzhen.github.io/en/posts/hackintosh/</link>
+      <pubDate>Sat, 05 Nov 2022 00:00:00 +0000</pubDate>
+      <guid>https://runzhen.github.io/en/posts/hackintosh/</guid>
+      <description>&lt;p&gt;&lt;img loading=&#34;lazy&#34; src=&#34;https://runzhen.github.io/image/2022/hackintosh1.png&#34;&gt;&lt;/p&gt;
+&lt;p&gt;Hardware&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;CPU: i7-9700k&lt;/li&gt;
+&lt;li&gt;Integrated GPU: Intel UHD 630&lt;/li&gt;
+&lt;li&gt;Motherboard: MSI B365M Pro-VDH&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The Hackintosh image is 黑果小兵&amp;rsquo;s (Daliansky&amp;rsquo;s) Monterey 12.6, &lt;a href=&#34;https://mp.weixin.qq.com/s/TvdwuTv4-joprP1Y56WDPQ&#34;&gt;download link&lt;/a&gt;. I won&amp;rsquo;t go into the installation process; there&amp;rsquo;s plenty of material online.&lt;/p&gt;
+&lt;p&gt;After installation, the biggest problem was that the GPU showed only 14 MB of VRAM, meaning macOS wasn&amp;rsquo;t driving the CPU&amp;rsquo;s integrated graphics properly, so config.plist had to be modified.&lt;/p&gt;
+&lt;p&gt;These are problems most people run into when installing a Hackintosh, and there are many tutorials online telling you to change the value of &lt;code&gt;AAPL,ig-platform-id&lt;/code&gt; to &lt;code&gt;07009B3E&lt;/code&gt;, along with a series of other parameters. The problem was that even after following their settings, the GPU still didn&amp;rsquo;t work properly.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Linux Kernel Memory Zones on x86-64</title>
+      <link>https://runzhen.github.io/en/posts/zone-highmem/</link>
+      <pubDate>Thu, 02 Jan 2014 00:00:00 +0000</pubDate>
+      <guid>https://runzhen.github.io/en/posts/zone-highmem/</guid>
+      <description>&lt;p&gt;If you know a little about Linux kernel memory management, the concept of memory zones will surely be familiar. The Linux kernel divides physical memory into 3 zones:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;0 – 16M is ZONE_DMA,&lt;/li&gt;
+&lt;li&gt;16M – 896M is ZONE_NORMAL,&lt;/li&gt;
+&lt;li&gt;above 896M is ZONE_HIGHMEM&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;I&amp;rsquo;ve never looked into why the number 896 was chosen, but it&amp;rsquo;s certain that this division was reasonable at the time. However, computers have changed a lot since then. 4 GB of physical memory is now standard on a PC, CPUs have entered the 64-bit era, and many things are changing.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Getting Started with KVM (Part 1) </title>
+      <link>https://runzhen.github.io/en/posts/kvm-basic/</link>
+      <pubDate>Sat, 15 Dec 2012 00:00:00 +0000</pubDate>
+      <guid>https://runzhen.github.io/en/posts/kvm-basic/</guid>
+      <description>&lt;p&gt;Recently I&amp;rsquo;ve been learning KVM in bits of spare time. It&amp;rsquo;s been almost a month now, and progress is still pretty slow, so I feel it&amp;rsquo;s time to write something like reading notes. Discussion is welcome.&lt;/p&gt;
+&lt;p&gt;KVM, or Kernel-based Virtual Machine, is a kernel module, and using it requires a CPU that supports virtualization. Once the KVM module is loaded, the system has a /dev/kvm device, which provides ioctl and mmap operations.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Tracing glibc Code Execution with GDB</title>
+      <link>https://runzhen.github.io/en/posts/trace-glibc-by-using-gdb/</link>
+      <pubDate>Tue, 27 Mar 2012 00:00:00 +0000</pubDate>
+      <guid>https://runzhen.github.io/en/posts/trace-glibc-by-using-gdb/</guid>
+      <description>&lt;p&gt;First you need to install a couple of extra packages. One is libc6-dbg, which is libc.so with debug symbols; the other is libc6-dev, which is the glibc source code. Once we have it, we can view the code in gdb.&lt;/p&gt;
+&lt;p&gt;On Ubuntu/Debian systems, we can get them with these 2 commands:&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;$sudo apt-get install libc6-dbg&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;$sudo apt-get source libc6-dev&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;On Fedora/Red Hat family OSes, the packages aren&amp;rsquo;t called libc6-dbg and libc6-dev; it should probably be glibc-debuginfo.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Jailbreaking an iPhone 3G (with a Built-in SIM Shim)</title>
+      <link>https://runzhen.github.io/en/posts/jailbreak-iphone/</link>
+      <pubDate>Sun, 13 Sep 2009 00:00:00 +0000</pubDate>
+      <guid>https://runzhen.github.io/en/posts/jailbreak-iphone/</guid>
+      <description>&lt;p&gt;After hanging out on forums for ages and reading countless threads, I finally cracked my iPhone 3G that had a built-in SIM shim, pulled the shim out, and jailbroke it successfully. Now it works with a SIM card from any carrier!&lt;/p&gt;
+&lt;p&gt;Woohoo! Throwing confetti to celebrate! (If you don&amp;rsquo;t know what &amp;ldquo;jailbreaking&amp;rdquo; is, please go read up on it yourself.)&lt;/p&gt;
+&lt;p&gt;Here are some of my lessons learned:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;
+&lt;p&gt;I mainly followed this tutorial: &lt;a href=&#34;http://bbs.weiphone.com/read.php?tid=401812&#34;&gt;http://bbs.weiphone.com/read.php?tid=401812&lt;/a&gt;. Of course, I had studied other threads before that too. If you&amp;rsquo;re planning to do it yourself, spend some time on the forums first, learn as much as you can, and pay attention to how the people who failed messed things up. Once you&amp;rsquo;ve mastered it, it&amp;rsquo;s not too late to get your hands dirty~ (Don&amp;rsquo;t be hasty. Learn the precautions first; after all, what you&amp;rsquo;re working on is something expensive and fragile.)&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Got a Free CD in the Mail from Ubuntu</title>
+      <link>https://runzhen.github.io/en/posts/ubuntu-cd/</link>
+      <pubDate>Sat, 12 Sep 2009 00:00:00 +0000</pubDate>
+      <guid>https://runzhen.github.io/en/posts/ubuntu-cd/</guid>
+      <description>&lt;p&gt;So, I applied around August 13 and received the CD on September 10. That took a bit over 4 weeks, a little faster than the 6–10 weeks they officially quoted. After all, they mailed the CD all the way from the Netherlands, haha.&lt;/p&gt;
+&lt;p&gt;If you want to apply too, click this link: &lt;a href=&#34;https://shipit.ubuntu.com/&#34;&gt;https://shipit.ubuntu.com/&lt;/a&gt;. Anyone can apply.&amp;quot;&lt;/p&gt;
+&lt;p&gt;“Ubuntu”is an ancient African word that means “humanity to otherts”.This Linux distribution brings the spirit of Ubuntu to the software world.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

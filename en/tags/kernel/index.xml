@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Kernel on Mind in the Wind</title>
+    <link>https://runzhen.github.io/en/tags/kernel/</link>
+    <description>Recent content in Kernel on Mind in the Wind</description>
+    <image>
+      <title>Mind in the Wind</title>
+      <url>https://runzhen.github.io/%3Clink%20or%20path%20of%20image%20for%20opengraph,%20twitter-cards%3E</url>
+      <link>https://runzhen.github.io/%3Clink%20or%20path%20of%20image%20for%20opengraph,%20twitter-cards%3E</link>
+    </image>
+    <generator>Hugo</generator>
+    <language>en</language>
+    <lastBuildDate>Thu, 02 Jan 2014 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://runzhen.github.io/en/tags/kernel/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Linux Kernel Memory Zones on x86-64</title>
+      <link>https://runzhen.github.io/en/posts/zone-highmem/</link>
+      <pubDate>Thu, 02 Jan 2014 00:00:00 +0000</pubDate>
+      <guid>https://runzhen.github.io/en/posts/zone-highmem/</guid>
+      <description>&lt;p&gt;If you know a little about Linux kernel memory management, the concept of memory zones will surely be familiar. The Linux kernel divides physical memory into 3 zones:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;0 – 16M is ZONE_DMA,&lt;/li&gt;
+&lt;li&gt;16M – 896M is ZONE_NORMAL,&lt;/li&gt;
+&lt;li&gt;above 896M is ZONE_HIGHMEM&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;I&amp;rsquo;ve never looked into why the number 896 was chosen, but it&amp;rsquo;s certain that this division was reasonable at the time. However, computers have changed a lot since then. 4 GB of physical memory is now standard on a PC, CPUs have entered the 64-bit era, and many things are changing.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

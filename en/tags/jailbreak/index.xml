@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Jailbreak on Mind in the Wind</title>
+    <link>https://runzhen.github.io/en/tags/jailbreak/</link>
+    <description>Recent content in Jailbreak on Mind in the Wind</description>
+    <image>
+      <title>Mind in the Wind</title>
+      <url>https://runzhen.github.io/%3Clink%20or%20path%20of%20image%20for%20opengraph,%20twitter-cards%3E</url>
+      <link>https://runzhen.github.io/%3Clink%20or%20path%20of%20image%20for%20opengraph,%20twitter-cards%3E</link>
+    </image>
+    <generator>Hugo</generator>
+    <language>en</language>
+    <lastBuildDate>Sun, 13 Sep 2009 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://runzhen.github.io/en/tags/jailbreak/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Jailbreaking an iPhone 3G (with a Built-in SIM Shim)</title>
+      <link>https://runzhen.github.io/en/posts/jailbreak-iphone/</link>
+      <pubDate>Sun, 13 Sep 2009 00:00:00 +0000</pubDate>
+      <guid>https://runzhen.github.io/en/posts/jailbreak-iphone/</guid>
+      <description>&lt;p&gt;After hanging out on forums for ages and reading countless threads, I finally cracked my iPhone 3G that had a built-in SIM shim, pulled the shim out, and jailbroke it successfully. Now it works with a SIM card from any carrier!&lt;/p&gt;
+&lt;p&gt;Woohoo! Throwing confetti to celebrate! (If you don&amp;rsquo;t know what &amp;ldquo;jailbreaking&amp;rdquo; is, please go read up on it yourself.)&lt;/p&gt;
+&lt;p&gt;Here are some of my lessons learned:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;
+&lt;p&gt;I mainly followed this tutorial: &lt;a href=&#34;http://bbs.weiphone.com/read.php?tid=401812&#34;&gt;http://bbs.weiphone.com/read.php?tid=401812&lt;/a&gt;. Of course, I had studied other threads before that too. If you&amp;rsquo;re planning to do it yourself, spend some time on the forums first, learn as much as you can, and pay attention to how the people who failed messed things up. Once you&amp;rsquo;ve mastered it, it&amp;rsquo;s not too late to get your hands dirty~ (Don&amp;rsquo;t be hasty. Learn the precautions first; after all, what you&amp;rsquo;re working on is something expensive and fragile.)&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

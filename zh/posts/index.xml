@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>文章 on Mind in the Wind</title>
+    <link>https://runzhen.github.io/zh/posts/</link>
+    <description>Recent content in 文章 on Mind in the Wind</description>
+    <image>
+      <title>Mind in the Wind</title>
+      <url>https://runzhen.github.io/%3Clink%20or%20path%20of%20image%20for%20opengraph,%20twitter-cards%3E</url>
+      <link>https://runzhen.github.io/%3Clink%20or%20path%20of%20image%20for%20opengraph,%20twitter-cards%3E</link>
+    </image>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Sat, 05 Nov 2022 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://runzhen.github.io/zh/posts/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Play with Hackintosh!</title>
+      <link>https://runzhen.github.io/zh/posts/hackintosh/</link>
+      <pubDate>Sat, 05 Nov 2022 00:00:00 +0000</pubDate>
+      <guid>https://runzhen.github.io/zh/posts/hackintosh/</guid>
+      <description>&lt;p&gt;&lt;img loading=&#34;lazy&#34; src=&#34;https://runzhen.github.io/image/2022/hackintosh1.png&#34;&gt;&lt;/p&gt;
+&lt;p&gt;主机配置&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;CPU：i7-9700k&lt;/li&gt;
+&lt;li&gt;CPU 集显：Intel UHD 630&lt;/li&gt;
+&lt;li&gt;主板：MSI B365M Pro-VDH&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;黑苹果镜像来源于黑果小兵的 Monterey 12.6，&lt;a href=&#34;https://mp.weixin.qq.com/s/TvdwuTv4-joprP1Y56WDPQ&#34;&gt;下载链接&lt;/a&gt; , 安装的过程就不赘述了，网上有很多资料。&lt;/p&gt;
+&lt;p&gt;安装之后最大的问题就是显卡只显示 14 MB 显存，意思就是 MacOS 没有正确的驱动 CPU 的集成显卡，需要改 config.plist 文件。&lt;/p&gt;
+&lt;p&gt;以上都是安装黑苹果大多数人都会遇到的问题，网上也有很多教程教你把 &lt;code&gt;AAPL,ig-platform-id&lt;/code&gt; 的值改成 &lt;code&gt;07009B3E&lt;/code&gt;，以及其他的一系列参数等等，但是问题是按照他们的参数设置后，显卡依然无法正常工作。&lt;/p&gt;
+&lt;p&gt;尝试了很多参数，遇到的问题主要是以下两种&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;显存依然是 14 MB，但其他正常。但是因为无法驱动导致显示性能所限，无法打开消耗GPU性能的应用，比如 Docker 无法启动，因为 Mac 版的 Docker 初试启动需要开启一个桌面，无法打开。VS Code 也无法使用。 Goland 可以使用。&lt;/li&gt;
+&lt;li&gt;显存显示正常 1560 MB，但是屏幕的色彩全变了，蓝色显示为橘黄，红色显示为蓝色。 这是困扰我最大的问题，尝试了几天都没有找到解决办法。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;最后，通过这个 Youtube 视频介绍的方法 &lt;a href=&#34;https://www.youtube.com/watch?v=4EU8oT0-Ea8&#34;&gt;https://www.youtube.com/watch?v=4EU8oT0-Ea8&lt;/a&gt; 居然试验成功了！！&lt;/p&gt;
+&lt;p&gt;为什么成功了呢？ 我只做了以下几个操作，可能是其中一个，或者全部组合起了作用。&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;在 ACPI -&amp;gt; Patch 里面添加了 2 项。&lt;/li&gt;
+&lt;li&gt;NVRAM “7C436110” 那一项的 &lt;code&gt;boot-args&lt;/code&gt; 参数里面加了 &lt;code&gt;-cdfon&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;在 PlatformInfo SMBIOS 里面选择了 &lt;code&gt;iMac19,1&lt;/code&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;&lt;img loading=&#34;lazy&#34; src=&#34;https://runzhen.github.io/image/2022/hackintosh2.png&#34;&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Linux 内核在 x86-64 上的内存分区</title>
+      <link>https://runzhen.github.io/zh/posts/zone-highmem/</link>
+      <pubDate>Thu, 02 Jan 2014 00:00:00 +0000</pubDate>
+      <guid>https://runzhen.github.io/zh/posts/zone-highmem/</guid>
+      <description>&lt;p&gt;如果稍微了解过 Linux 内核的内存管理，那么对内存分区的概念一定不陌生，Linux内核把物理内存分成了3个区，&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;0 – 16M 为ZONE_DMA区,&lt;/li&gt;
+&lt;li&gt;16M – 896M 为ZONE_NORMAL区，&lt;/li&gt;
+&lt;li&gt;高于896M 为ZONE_HIGHMEM区&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;我没有去考证过为什么要取896这个数字，但是可以肯定的是这样的划分在当时看来是合理的，然而计算机发展今非昔比，现在4G的物理内存已经成为PC的标配了，CPU也进入了64位时代，很多事情都发生着改变。&lt;/p&gt;
+&lt;p&gt;在CPU还是32位的时代，CPU最大的物理寻址范围是0-4G， 在这里为了方便讨论，我们不考虑物理地址扩展（PAE）。进程的虚拟地址空间也是 4G，Linux内核把 0-3G虚拟地址空间作为用户空间，3G-4G虚拟地址空间作为内核空间。&lt;/p&gt;
+&lt;p&gt;目前几乎所有介绍Linux内存管理的书籍还是停留在32位寻址的时代，所以大家对下面这张图一定很熟悉！
+（这个图画得非常详细，本篇文章我们关注的重点是 3个分区 以及最右边的线性地址空间，也就是虚拟地址空间之间的关系，另外，应该是ZONE_DMA， ZONE_NORMAL, ZONE_HIGHMEM, 图中把ZONE 写成了ZUNE）&lt;/p&gt;
+&lt;p&gt;&lt;img alt=&#34;zone1&#34; loading=&#34;lazy&#34; src=&#34;https://runzhen.github.io/image/2014/zone1.gif&#34;&gt;&lt;/p&gt;
+&lt;p&gt;然而，现在是64位的时代了, 64位CPU的寻址空间是多大呢？ &lt;code&gt;16EB， 1EB = 1024 TB = 1024 * 1024 GB&lt;/code&gt;，我想很多人这辈子还没见过大于1TB的内存吧，事实上也是这样，几乎没有哪个服务器能有16EB的内存，实现64位长的地址只会增加系统的复杂度和地址转换的成本，所以目前的&lt;code&gt;x86_64&lt;/code&gt;架构CPU都遵循AMD的 Canonical Form, &lt;code&gt;即只有虚拟地址的最低48位才会在地址转换时被使用, 且任何虚拟地址的48位至63位必须与47位一致&lt;/code&gt;, 也就是说总的虚拟地址空间为&lt;strong&gt;256TB&lt;/strong&gt;。&lt;/p&gt;
+&lt;p&gt;那么在64位架构下，如何分配虚拟地址空间的呢？&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;0000000000000000 – 00007fffffffffff(128TB)为用户空间,&lt;/li&gt;
+&lt;li&gt;ffff800000000000 – ffffffffffffffff(128TB)为内核空间。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;而且内核空间中有很多空洞, 越过第一个空洞后, &lt;code&gt;ffff880000000000 – ffffc7ffffffffff(64TB)&lt;/code&gt; 才是直接映射物理内存的区域, 也就是说默认的PAGE_OFFSET为 ffff880000000000.&lt;/p&gt;
+&lt;p&gt;请关注下图的最左边，这就是目前64位的虚拟地址布局。&lt;/p&gt;
+&lt;p&gt;&lt;img loading=&#34;lazy&#34; src=&#34;https://runzhen.github.io/image/2014/x86mem.png&#34;&gt;&lt;/p&gt;
+&lt;p&gt;在本文的一开头提到的物理内存分区 ZONE_DMA， ZONE_NORMAL， ZONE_HIGHMEM 就是与内核虚拟地址的直接映射有关的，如果读者不了解 内核直接映射物理地址这个概念的话，建议你去google一下，这个很简单的一一映射的概念。&lt;/p&gt;
+&lt;p&gt;既然现在内核直接映射的物理内存区域有64TB， 而且一般情况下，极少有计算机的内存能达到64TB（别说64TB了，1TB内存的也很少很少），所以整个内核虚拟地址空间都能够一一映射到计算机的物理内存上，因此，不再需要 ZONE_HIGHMEM这个分区了，现在对物理内存的划分，只有ZONE_DMA， ZONE_NORMAL。&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>KVM 入门 (一) </title>
+      <link>https://runzhen.github.io/zh/posts/kvm-basic/</link>
+      <pubDate>Sat, 15 Dec 2012 00:00:00 +0000</pubDate>
+      <guid>https://runzhen.github.io/zh/posts/kvm-basic/</guid>
+      <description>&lt;p&gt;最近用一些零碎的时间学习KVM，算算大概也快有一个月了吧，进度还是很缓慢的，感觉该写一些类似读书笔记的东西了。欢迎大家来讨论。&lt;/p&gt;
+&lt;p&gt;KVM 即 Kernel Based Virtual Machine, 是一个内核模块，使用它需要CPU支持虚拟化。加载KVM模块后，系统中会有一个 /dev/kvm 设备，这个设备提供 ioctl 和 mmap操作。&lt;/p&gt;
+&lt;p&gt;目前，KVM还必须和修改过的Qemu配合起来使用（这样说是不准确的，因为已经有一个叫 native kvm tool的东东了），KVM 使用Qemu做I/O模拟，虽然Qemu也提供CPU的模拟，但是KVM没有使用，也许这正是KVM+Qemu比单纯用Qemu进行虚拟化性能高的原因吧。&lt;/p&gt;
+&lt;p&gt;运行在Qemu中的虚拟机被称为Guest，运行Qemu的物理机称为Host， 每一个guest是host上的一个进程，guest的每一个cpu对应进程中的一个线程。&lt;/p&gt;
+&lt;p&gt;Qemu和KVM之间通过ioctl进行交互，KVM和guest之间通过VM Entry和VM Exit进行切换。&lt;/p&gt;
+&lt;p&gt;那么什么时候会发生VM Entry和VM Exit呢？&lt;/p&gt;
+&lt;p&gt;先从虚拟化这个概念说起，其实通常的进程/线程也是一种虚拟化。Intel把CPU的优先级分了4层，ring0完整的暴露了CPU的各个接口，运行在ring0的操作系统可以任意使用CPU提供的所有功能，相比之下，运行在ring3的应用程序只能看到较少的CPU接口。&lt;/p&gt;
+&lt;p&gt;在这种情况下，操作系统担任的角色就是类似VMM（Virtual Machine Monitor）。运行在ring3的应用程序，自以为自己掌握所有的计算机资源，比如CPU资源，4GB的内存等等。众多傻乎乎的应用程序（用户态进程）在自己的虚拟世界里玩的不亦乐乎，而操作系统默默的在背后处理各个进程CPU相关的数据的保存和恢复，比如修改cr3寄存器，修改页表等等。&lt;/p&gt;
+&lt;p&gt;所以，&lt;code&gt;操作系统完成了对ring3环境下的CPU的虚拟化，而KVM则是实现了一个完整的CPU虚拟化（所以这种类型的虚拟化，能运行不经任过何修改操作系统）&lt;/code&gt;。&lt;/p&gt;
+&lt;p&gt;kvm是一个内核模块，用kvm虚拟化技术创建的虚拟机，如果guest OS 执行的是与访问全局资源无关的指令，那么这些指令是直接运行在物理CPU上的；&lt;/p&gt;
+&lt;p&gt;当执行到了访问全局资源的指令，比如产生缺页错误，或者设备I/O，则guest OS产生VM Exit退出到KVM中，然后KVM再根据退出的原因，决定是由自己来处理还是交给Qemu。&lt;/p&gt;
+&lt;p&gt;当发生VM Entry和VM Exit 时必须要有一个结构体来保存当前CPU的上下文，这个结构就是VMCS (Virtual Machine Control Structure)，而前面提到的，使用KVM必须要有CPU硬件上的支持，指的就是CPU硬件必须提供一种功能，能自动根据VMCS的内容完成VM和VMM之间的状态切换。&lt;/p&gt;
+&lt;h2 id=&#34;从原博客拷贝的评论&#34;&gt;从原博客拷贝的评论&lt;/h2&gt;
+&lt;p&gt;Davelv：&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;写的不错，让我这种没研究KVM技术的人都看懂了。
+不过有一点比较容易让人疑惑，在这里没有说清楚qemu是什么。
+qemu在这里就是qemu-kvm这个修改版，他是一个单独的程序，运行起来是一个进程。
+就是你说的使用KVM技术的qemu，这个进程的一些IO操作是像原始的qemu一样做模拟，但是和处理机相关模拟则会调用的kvm内核模块的功能（而不是像旧的qemu一样全部自己模拟）。kvm内核模块是一个运行在ring0的系统模块（驱动）本身没有独立的进程，依附于系统内核存在，作为操作系统(ring0层）的一部分 给应用程序（ring3层）如qemu-kvm相应支持。&lt;/p&gt;
+&lt;/blockquote&gt;</description>
+    </item>
+    <item>
+      <title>用GDB追踪glibc代码执行过程</title>
+      <link>https://runzhen.github.io/zh/posts/trace-glibc-by-using-gdb/</link>
+      <pubDate>Tue, 27 Mar 2012 00:00:00 +0000</pubDate>
+      <guid>https://runzhen.github.io/zh/posts/trace-glibc-by-using-gdb/</guid>
+      <description>&lt;p&gt;首先需要安装一下额外的工具包，一个是 libc6-dbg，这是带有debug symbol信息的 libc.so；另一个是libc6-dev，这是glibc的源代码，获取之后我们就可以在gdb中查看代码了。&lt;/p&gt;
+&lt;p&gt;在Ubuntu/Debian 系统上，我们可以通过以下2条命令获得：&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;$sudo apt-get install libc6-dbg&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;$sudo apt-get source libc6-dev&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;在Fedora/Red Hat 系的OS上，需要安装的软件包的名字不叫 libc6-dbg，libc6-dev，貌似应该是glibc-debuginfo。&lt;/p&gt;
+&lt;p&gt;之后，以一段小程序为例来演示整个过程，小程序包含了一个系统调用fork()，一个库函数printf()&lt;/p&gt;
+&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;int main(){
+    pid_t son;
+    if((son=fork())==0)
+       printf(&amp;#34;I am son\n&amp;#34;);
+    else
+       printf(&amp;#34;I am farther\n&amp;#34;);
+    return 0;
+}
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;接着，编译产生带有调试信息的可执行文件 &lt;code&gt;$gcc -g -o f fork.c&lt;/code&gt;
+然后开启gdb调试 $gdb fork&lt;/p&gt;
+&lt;p&gt;在开始调试之前，需要指定一下刚刚获得的带有libc6-dev源码文件夹的路径，比如我把这些源码放在了 ~/glibc/lib 文件夹下，通常一般程序需要的是stdio-common这个目录内的文件，&lt;/p&gt;
+&lt;p&gt;于是输入 &lt;code&gt;(gdb) directory ~/glibc/lib/stdio-common&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img alt=&#34;gdb&#34; loading=&#34;lazy&#34; src=&#34;https://runzhen.github.io/image/2012/gdb.png&#34;&gt;&lt;/p&gt;
+&lt;p&gt;注意看其中几条命令的用法。&lt;/p&gt;
+&lt;p&gt;程序在调用fork函数后，其实执行的是glibc包装过的__libc_fork ，并且我们可以查看其源代码。
+这里有几个常用命令：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;s 单步执行；&lt;/li&gt;
+&lt;li&gt;list 查看源代码；&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;start 程序开始执行，并在main函数处停下，相当于在main处加断点。
+但是在执行了几步之后出现了这样的错误：&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;_IO_list_lock () at genops.c:1299 &lt;br&gt;
+1299 genops.c: No such file or directory.&lt;br&gt;
+in genops.c&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>从书上的一个错误说 Buffer Overflow</title>
+      <link>https://runzhen.github.io/zh/posts/buffer-overflow/</link>
+      <pubDate>Sat, 01 Oct 2011 00:00:00 +0000</pubDate>
+      <guid>https://runzhen.github.io/zh/posts/buffer-overflow/</guid>
+      <description>&lt;p&gt;大学《计算机信息安全技术》《缓冲区溢出》这一章，并且给出了一段示例代码来演示缓冲区溢出，回到宿舍后出于好奇我运行了一下这段代码，发现结果并不是书上所说的那样，当时在人人网也发过一篇吐槽的日志，但是一直拖到现在都没有仔细的去研究过，正好现在十一放假没事，就花点时间搞搞啦。&lt;/p&gt;
+&lt;p&gt;书第136页-137页。代码如下，出于简单考虑（其实书上的C++代码格式也是错的），我除去了头文件和cout函数，这样就跟纯C语言代码是一样了。&lt;/p&gt;
+&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;void function(int a)
+{
+    char buffer[5];
+    char *ret;
+    ret = buffer + 12;
+    *ret += 8;
+}
+
+int main()
+{
+    int x;
+    x = 10;
+    function(7);
+    x = 1;
+    return 0;
+}
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;书上说最后x的值是10，不是1，而我的结果恰恰相反。
+接着用gcc产生汇编代码，在这里用 &lt;code&gt;gcc -O0 -S&lt;/code&gt;命令告诉编译器不采用任何优化措施，产生最原始的汇编代码，这样有利于我们分析，即使是采用-O1级优化的时候，汇编代码已经很难读了，大家可以试一试。&lt;/p&gt;
+&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;function:
+    pushl %ebp
+    movl %esp, %ebp
+    subl $16, %esp
+    leal -9(%ebp), %eax
+    addl $12, %eax
+    movl %eax, -4(%ebp)
+    movl -4(%ebp), %eax
+    movzbl (%eax), %eax
+    addl $8, %eax
+    movl %eax, %edx
+    movl -4(%ebp), %eax
+    movb %dl, (%eax)
+    leave
+
+main:
+    pushl %ebp
+    movl %esp, %ebp
+    subl $20, %esp
+    movl $10, -4(%ebp)
+    movl $7, (%esp)
+    call function
+    movl $1, -4(%ebp)
+    leave
+    ret
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;书上详细的解释了为什么结果是10，下面我来逐条分析。首先画一张内存图，同样处于简洁考虑，只画function函数附近的内存分布，不影响分析。&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>iPhone 3G 越狱 (内置卡贴版)</title>
+      <link>https://runzhen.github.io/zh/posts/jailbreak-iphone/</link>
+      <pubDate>Sun, 13 Sep 2009 00:00:00 +0000</pubDate>
+      <guid>https://runzhen.github.io/zh/posts/jailbreak-iphone/</guid>
+      <description>&lt;p&gt;泡了N久论坛，看了N多帖子以后终于成功的把 iPhone 3G 有内置卡贴的手机成功的破解，并且抽出了卡贴，越狱成功，可以用任何移动运营商的手机卡了！&lt;/p&gt;
+&lt;p&gt;哦耶！散花庆祝！（如果不懂什么是“越狱”请自行补习相关知识 ）&lt;/p&gt;
+&lt;p&gt;说一下我的经验心得：&lt;/p&gt;
+&lt;p&gt;1、我主要是根据这个教程做的 &lt;a href=&#34;http://bbs.weiphone.com/read.php?tid=401812&#34;&gt;http://bbs.weiphone.com/read.php?tid=401812&lt;/a&gt;，当然，之前也学习过其他的帖子，如果你也准备动手的话，请先泡泡论坛，多学习学习，也要注意一下那些失败的家伙是怎么折腾的，等功力大成之后，再动手不迟~（不要草率，先多学点注意事项，毕竟你要整的是贵重脆弱的东西啊）&lt;/p&gt;
+&lt;p&gt;2、下面说下我这次破解跟别人的不同之处。如果你的iPhone也非常不幸的是内置卡贴的话，可以参考我的方法，不用拆开手机。我是用了一根绣花针（一定要细小，但是要结实），在放SIM卡的开口处挑的，先用很薄的小刀沿着SIM卡开口把卡贴（一般是一根屎黄色的带子）划断，很容易划断的，然后用针一点一点把它的挑出来，你挑不出来的部分就让他在里面，没事的，关键是要把挡在SIM下面的卡贴去掉，下图就有这个万恶的卡贴！！（这个过程如有疑问欢迎通过邮件联系我^_^）&lt;/p&gt;
+&lt;p&gt;下面放图，分享一下～～&lt;/p&gt;
+&lt;p&gt;先来一张万恶的卡贴：&lt;/p&gt;
+&lt;p&gt;&lt;img alt=&#34;pic1&#34; loading=&#34;lazy&#34; src=&#34;https://runzhen.github.io/image/2009/iphone1.jpg&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img alt=&#34;pic2&#34; loading=&#34;lazy&#34; src=&#34;https://runzhen.github.io/image/2009/iphone2.png&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img alt=&#34;pic2&#34; loading=&#34;lazy&#34; src=&#34;https://runzhen.github.io/image/2009/iphone3.png&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img alt=&#34;pic2&#34; loading=&#34;lazy&#34; src=&#34;https://runzhen.github.io/image/2009/iphone4.png&#34;&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>收到了 Ubuntu 寄来的免费CD</title>
+      <link>https://runzhen.github.io/zh/posts/ubuntu-cd/</link>
+      <pubDate>Sat, 12 Sep 2009 00:00:00 +0000</pubDate>
+      <guid>https://runzhen.github.io/zh/posts/ubuntu-cd/</guid>
+      <description>&lt;p&gt;话说，我是在8月13号左右申请的，9月10号收到光盘的，花了4个多星期，比官方说的6—10周快了一点，毕竟，人家是从荷兰不远万里的寄来的光盘，哈哈。&lt;/p&gt;
+&lt;p&gt;如果你也想申请，点这个链接&lt;a href=&#34;https://shipit.ubuntu.com/&#34;&gt;https://shipit.ubuntu.com/&lt;/a&gt; 任何人都可以申请哦”。&lt;/p&gt;
+&lt;p&gt;“Ubuntu”is an ancient African word that means “humanity to otherts”.This Linux distribution brings the spirit of Ubuntu to the software world.&lt;/p&gt;
+&lt;p&gt;下面贴几张图吧~（点击图片放大）&lt;/p&gt;
+&lt;p&gt;这是邮件的包裹，没拆开之前&lt;/p&gt;
+&lt;p&gt;&lt;img alt=&#34;pic1&#34; loading=&#34;lazy&#34; src=&#34;https://runzhen.github.io/image/2009/u1.jpg&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img alt=&#34;pic2&#34; loading=&#34;lazy&#34; src=&#34;https://runzhen.github.io/image/2009/u2.jpg&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img alt=&#34;pic2&#34; loading=&#34;lazy&#34; src=&#34;https://runzhen.github.io/image/2009/u3.jpg&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img alt=&#34;pic2&#34; loading=&#34;lazy&#34; src=&#34;https://runzhen.github.io/image/2009/u4.jpg&#34;&gt;&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>
