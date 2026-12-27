@@ -14,11 +14,12 @@
     <lastBuildDate>Sat, 05 Nov 2022 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://runzhen.github.io/zh/tags/hackintosh/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Play with Hackintosh!</title>
+      <title>安装黑苹果</title>
       <link>https://runzhen.github.io/zh/posts/hackintosh/</link>
       <pubDate>Sat, 05 Nov 2022 00:00:00 +0000</pubDate>
       <guid>https://runzhen.github.io/zh/posts/hackintosh/</guid>
       <description>&lt;p&gt;&lt;img loading=&#34;lazy&#34; src=&#34;https://runzhen.github.io/image/2022/hackintosh1.png&#34;&gt;&lt;/p&gt;
+&lt;p&gt;事情的起因是家里的台式机装过 Windows，装过 Linux，装过 ESXi，唯独还没试过 MacOS，那么闲着也是闲着，不如。。。&lt;/p&gt;
 &lt;p&gt;主机配置&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;CPU：i7-9700k&lt;/li&gt;

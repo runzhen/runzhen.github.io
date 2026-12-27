@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Network on Mind in the Wind</title>
+    <link>https://runzhen.github.io/en/tags/network/</link>
+    <description>Recent content in Network on Mind in the Wind</description>
+    <image>
+      <title>Mind in the Wind</title>
+      <url>https://runzhen.github.io/%3Clink%20or%20path%20of%20image%20for%20opengraph,%20twitter-cards%3E</url>
+      <link>https://runzhen.github.io/%3Clink%20or%20path%20of%20image%20for%20opengraph,%20twitter-cards%3E</link>
+    </image>
+    <generator>Hugo</generator>
+    <language>en</language>
+    <lastBuildDate>Wed, 24 Oct 2018 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://runzhen.github.io/en/tags/network/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Can You Trust the Packets Captured by Wireshark/tcpdump?</title>
+      <link>https://runzhen.github.io/en/posts/can-we-trust-wireshark/</link>
+      <pubDate>Wed, 24 Oct 2018 00:00:00 +0000</pubDate>
+      <guid>https://runzhen.github.io/en/posts/can-we-trust-wireshark/</guid>
+      <description>&lt;ul&gt;
+&lt;li&gt;table
+{:toc}&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h1 id=&#34;the-symptom&#34;&gt;The Symptom&lt;/h1&gt;
+&lt;p&gt;Here&amp;rsquo;s the background:&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;An application listens on a port for UDP packets. The sender sends large UDP packets, 65535 bytes each. Obviously, when the sender&amp;rsquo;s UDP packets pass through the IP layer, they get split into multiple 1460-byte IP fragments. After traveling across the network they reach the receiver, whose NIC receives them, and then the IP layer of the kernel&amp;rsquo;s protocol stack reassembles the fragments into the large UDP packet and hands it to the application.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

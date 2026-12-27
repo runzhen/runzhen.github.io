@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Rust on Mind in the Wind</title>
+    <link>https://runzhen.github.io/en/tags/rust/</link>
+    <description>Recent content in Rust on Mind in the Wind</description>
+    <image>
+      <title>Mind in the Wind</title>
+      <url>https://runzhen.github.io/%3Clink%20or%20path%20of%20image%20for%20opengraph,%20twitter-cards%3E</url>
+      <link>https://runzhen.github.io/%3Clink%20or%20path%20of%20image%20for%20opengraph,%20twitter-cards%3E</link>
+    </image>
+    <generator>Hugo</generator>
+    <language>en</language>
+    <lastBuildDate>Sun, 06 Mar 2022 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://runzhen.github.io/en/tags/rust/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Writing a Tetris Game with Rust WASM</title>
+      <link>https://runzhen.github.io/en/posts/tetris-game-in-rust/</link>
+      <pubDate>Sun, 06 Mar 2022 00:00:00 +0000</pubDate>
+      <guid>https://runzhen.github.io/en/posts/tetris-game-in-rust/</guid>
+      <description>&lt;h2 id=&#34;how-it-started&#34;&gt;How It Started&lt;/h2&gt;
+&lt;p&gt;It all started with playing Tetris99 on the Switch. I don&amp;rsquo;t like that battle-royale format; I just wanted to play the handheld-style mode I played as a kid, so I wondered whether I could make one myself.&lt;/p&gt;
+&lt;p&gt;Once I had the idea, I decided to use Rust + WASM. Partly to learn a new technology, and partly because it runs directly in the browser, so it&amp;rsquo;s cross-platform — you could even open the web page in a TV&amp;rsquo;s browser and play.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

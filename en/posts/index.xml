@@ -14,11 +14,12 @@
     <lastBuildDate>Sat, 05 Nov 2022 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://runzhen.github.io/en/posts/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Play with Hackintosh!</title>
+      <title>Play with Hackintosh</title>
       <link>https://runzhen.github.io/en/posts/hackintosh/</link>
       <pubDate>Sat, 05 Nov 2022 00:00:00 +0000</pubDate>
       <guid>https://runzhen.github.io/en/posts/hackintosh/</guid>
       <description>&lt;p&gt;&lt;img loading=&#34;lazy&#34; src=&#34;https://runzhen.github.io/image/2022/hackintosh1.png&#34;&gt;&lt;/p&gt;
+&lt;p&gt;It all started because the desktop at home has had Windows, Linux, and ESXi installed on it, but never MacOS. With nothing better to do, why not&amp;hellip;&lt;/p&gt;
 &lt;p&gt;Hardware&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;CPU: i7-9700k&lt;/li&gt;
@@ -26,8 +27,86 @@
 &lt;li&gt;Motherboard: MSI B365M Pro-VDH&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;The Hackintosh image is 黑果小兵&amp;rsquo;s (Daliansky&amp;rsquo;s) Monterey 12.6, &lt;a href=&#34;https://mp.weixin.qq.com/s/TvdwuTv4-joprP1Y56WDPQ&#34;&gt;download link&lt;/a&gt;. I won&amp;rsquo;t go into the installation process; there&amp;rsquo;s plenty of material online.&lt;/p&gt;
-&lt;p&gt;After installation, the biggest problem was that the GPU showed only 14 MB of VRAM, meaning macOS wasn&amp;rsquo;t driving the CPU&amp;rsquo;s integrated graphics properly, so config.plist had to be modified.&lt;/p&gt;
-&lt;p&gt;These are problems most people run into when installing a Hackintosh, and there are many tutorials online telling you to change the value of &lt;code&gt;AAPL,ig-platform-id&lt;/code&gt; to &lt;code&gt;07009B3E&lt;/code&gt;, along with a series of other parameters. The problem was that even after following their settings, the GPU still didn&amp;rsquo;t work properly.&lt;/p&gt;</description>
+&lt;p&gt;After installation, the biggest problem was that the GPU showed only 14 MB of VRAM, meaning macOS wasn&amp;rsquo;t driving the CPU&amp;rsquo;s integrated graphics properly, so config.plist had to be modified.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Out-of-Order Cert Chain Causes OCSP Verification Failure</title>
+      <link>https://runzhen.github.io/en/posts/ocsp-verify-certificate/</link>
+      <pubDate>Sat, 07 May 2022 00:00:00 +0000</pubDate>
+      <guid>https://runzhen.github.io/en/posts/ocsp-verify-certificate/</guid>
+      <description>&lt;h2 id=&#34;basic-certificate-information&#34;&gt;Basic Certificate Information&lt;/h2&gt;
+&lt;p&gt;A cert usually contains OCSP information. Let&amp;rsquo;s use the openssl command to see what&amp;rsquo;s inside the certificate &lt;a href=&#34;https://runzhen.github.io/image/2022/ocsp/server.cert&#34;&gt;server.cert&lt;/a&gt;.&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;$ openssl x509 -noout -text -in server.cert
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;Certificate:
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    Data:
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;        Version: &lt;span class=&#34;m&#34;&gt;3&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;(&lt;/span&gt;0x2&lt;span class=&#34;o&#34;&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;        Serial Number:
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;            6f:66:75:a4:db:bb:e6:5e:73:0a:7a:66:e7:41:a0:e1:18:4f:43:3f
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;        Signature Algorithm: sha384WithRSAEncryption
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;        Issuer: &lt;span class=&#34;nv&#34;&gt;CN&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; SJC-Services-Issuing-CA2-BETA2-G3, &lt;span class=&#34;nv&#34;&gt;O&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; Palo-Alto-Networks-Inc., &lt;span class=&#34;nv&#34;&gt;C&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; US
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;        Validity
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;            Not Before: Apr  &lt;span class=&#34;m&#34;&gt;8&lt;/span&gt; 16:42:14 &lt;span class=&#34;m&#34;&gt;2022&lt;/span&gt; GMT
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;            Not After : Mar  &lt;span class=&#34;m&#34;&gt;1&lt;/span&gt; 21:34:11 &lt;span class=&#34;m&#34;&gt;2024&lt;/span&gt; GMT
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;        Subject: &lt;span class=&#34;nv&#34;&gt;CN&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; *.ace-stg.tpcloud.paloaltonetworks.com, &lt;span class=&#34;nv&#34;&gt;OU&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; tpi-server, &lt;span class=&#34;nv&#34;&gt;O&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; Palo Alto Networks Inc., &lt;span class=&#34;nv&#34;&gt;L&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; Santa Clara, &lt;span class=&#34;nv&#34;&gt;ST&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; CA, &lt;span class=&#34;nv&#34;&gt;C&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; US
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;        Subject Public Key Info:
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;            Public Key Algorithm: rsaEncryption
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;                RSA Public-Key: &lt;span class=&#34;o&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;m&#34;&gt;2048&lt;/span&gt; bit&lt;span class=&#34;o&#34;&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;                Modulus:
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;                    00:d0:24:7d:e8:62:02:f9:97:a7:79:5e:82:24:56:
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;                 
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;                Exponent: &lt;span class=&#34;m&#34;&gt;65537&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;(&lt;/span&gt;0x10001&lt;span class=&#34;o&#34;&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;        X509v3 extensions:
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;            X509v3 Basic Constraints: critical
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;                CA:FALSE
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;            X509v3 Authority Key Identifier:
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;                keyid:D3:B2:01:8C:86:DA:51:DD:38:BE:54:CF:AC:65:BA:4D:4F:C0:6C:27
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;            Authority Information Access:
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;                CA Issuers - URI:https://crl.paloaltonetworks.com/beta2/beta2-pan-sjc-services-issuing-ca2-beta2-g3.crt
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;                OCSP - URI:http://ocsp-beta2.paloaltonetworks.com/ocsp
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;            X509v3 Subject Alternative Name:
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;                DNS:*.ace-stg.tpcloud.paloaltonetworks.com
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;            X509v3 Extended Key Usage:
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;                TLS Web Client Authentication, TLS Web Server Authentication
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;            X509v3 CRL Distribution Points:
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;                Full Name:
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;                  URI:http://crl.paloaltonetworks.com/beta2/beta2-pan-sjc-services-issuing-ca2-beta2-g3.crl
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;            X509v3 Subject Key Identifier:
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;                58:20:5E:3A:63:59:8C:D8:72:24:EF:CA:DF:00:21:E9:04:20:6D:17
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;            X509v3 Key Usage: critical
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;                Digital Signature, Key Encipherment
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    Signature Algorithm: sha384WithRSAEncryption
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;         9c:96:d9:48:e8:ad:75:be:48:59:f4:7c:0f:c6:de:ad:37:aa:
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;A few of the important fields:&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Writing a Tetris Game with Rust WASM</title>
+      <link>https://runzhen.github.io/en/posts/tetris-game-in-rust/</link>
+      <pubDate>Sun, 06 Mar 2022 00:00:00 +0000</pubDate>
+      <guid>https://runzhen.github.io/en/posts/tetris-game-in-rust/</guid>
+      <description>&lt;h2 id=&#34;how-it-started&#34;&gt;How It Started&lt;/h2&gt;
+&lt;p&gt;It all started with playing Tetris99 on the Switch. I don&amp;rsquo;t like that battle-royale format; I just wanted to play the handheld-style mode I played as a kid, so I wondered whether I could make one myself.&lt;/p&gt;
+&lt;p&gt;Once I had the idea, I decided to use Rust + WASM. Partly to learn a new technology, and partly because it runs directly in the browser, so it&amp;rsquo;s cross-platform — you could even open the web page in a TV&amp;rsquo;s browser and play.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Can You Trust the Packets Captured by Wireshark/tcpdump?</title>
+      <link>https://runzhen.github.io/en/posts/can-we-trust-wireshark/</link>
+      <pubDate>Wed, 24 Oct 2018 00:00:00 +0000</pubDate>
+      <guid>https://runzhen.github.io/en/posts/can-we-trust-wireshark/</guid>
+      <description>&lt;ul&gt;
+&lt;li&gt;table
+{:toc}&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h1 id=&#34;the-symptom&#34;&gt;The Symptom&lt;/h1&gt;
+&lt;p&gt;Here&amp;rsquo;s the background:&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;An application listens on a port for UDP packets. The sender sends large UDP packets, 65535 bytes each. Obviously, when the sender&amp;rsquo;s UDP packets pass through the IP layer, they get split into multiple 1460-byte IP fragments. After traveling across the network they reach the receiver, whose NIC receives them, and then the IP layer of the kernel&amp;rsquo;s protocol stack reassembles the fragments into the large UDP packet and hands it to the application.&lt;/p&gt;</description>
     </item>
     <item>
       <title>Linux Kernel Memory Zones on x86-64</title>

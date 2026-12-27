@@ -67,6 +67,149 @@
                 href="https://runzhen.github.io/en/tags/"
                 />
   </url><url>
+    <loc>https://runzhen.github.io/zh/posts/ocsp-verify-certificate/</loc>
+    <lastmod>2022-05-07T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="zh-CN"
+                href="https://runzhen.github.io/zh/posts/ocsp-verify-certificate/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://runzhen.github.io/en/posts/ocsp-verify-certificate/"
+                />
+  </url><url>
+    <loc>https://runzhen.github.io/zh/tags/ocsp/</loc>
+    <lastmod>2022-05-07T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="zh-CN"
+                href="https://runzhen.github.io/zh/tags/ocsp/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://runzhen.github.io/en/tags/ocsp/"
+                />
+  </url><url>
+    <loc>https://runzhen.github.io/zh/categories/ssl/</loc>
+    <lastmod>2022-05-07T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="zh-CN"
+                href="https://runzhen.github.io/zh/categories/ssl/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://runzhen.github.io/en/categories/ssl/"
+                />
+  </url><url>
+    <loc>https://runzhen.github.io/zh/categories/</loc>
+    <lastmod>2022-05-07T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="zh-CN"
+                href="https://runzhen.github.io/zh/categories/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://runzhen.github.io/en/categories/"
+                />
+  </url><url>
+    <loc>https://runzhen.github.io/zh/categories/rust/</loc>
+    <lastmod>2022-03-06T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="zh-CN"
+                href="https://runzhen.github.io/zh/categories/rust/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://runzhen.github.io/en/categories/rust/"
+                />
+  </url><url>
+    <loc>https://runzhen.github.io/zh/tags/rust/</loc>
+    <lastmod>2022-03-06T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="zh-CN"
+                href="https://runzhen.github.io/zh/tags/rust/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://runzhen.github.io/en/tags/rust/"
+                />
+  </url><url>
+    <loc>https://runzhen.github.io/zh/posts/tetris-game-in-rust/</loc>
+    <lastmod>2022-03-06T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="zh-CN"
+                href="https://runzhen.github.io/zh/posts/tetris-game-in-rust/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://runzhen.github.io/en/posts/tetris-game-in-rust/"
+                />
+  </url><url>
+    <loc>https://runzhen.github.io/zh/tags/linux/</loc>
+    <lastmod>2018-10-24T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="zh-CN"
+                href="https://runzhen.github.io/zh/tags/linux/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://runzhen.github.io/en/tags/linux/"
+                />
+  </url><url>
+    <loc>https://runzhen.github.io/zh/tags/network/</loc>
+    <lastmod>2018-10-24T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="zh-CN"
+                href="https://runzhen.github.io/zh/tags/network/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://runzhen.github.io/en/tags/network/"
+                />
+  </url><url>
+    <loc>https://runzhen.github.io/zh/tags/tcpdump/</loc>
+    <lastmod>2018-10-24T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="zh-CN"
+                href="https://runzhen.github.io/zh/tags/tcpdump/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://runzhen.github.io/en/tags/tcpdump/"
+                />
+  </url><url>
+    <loc>https://runzhen.github.io/zh/posts/can-we-trust-wireshark/</loc>
+    <lastmod>2018-10-24T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="zh-CN"
+                href="https://runzhen.github.io/zh/posts/can-we-trust-wireshark/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://runzhen.github.io/en/posts/can-we-trust-wireshark/"
+                />
+  </url><url>
     <loc>https://runzhen.github.io/zh/tags/kernel/</loc>
     <lastmod>2014-01-02T00:00:00+00:00</lastmod>
     <xhtml:link
@@ -93,19 +236,6 @@
                 href="https://runzhen.github.io/en/categories/linux/"
                 />
   </url><url>
-    <loc>https://runzhen.github.io/zh/tags/linux/</loc>
-    <lastmod>2014-01-02T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="zh-CN"
-                href="https://runzhen.github.io/zh/tags/linux/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
-                href="https://runzhen.github.io/en/tags/linux/"
-                />
-  </url><url>
     <loc>https://runzhen.github.io/zh/posts/zone-highmem/</loc>
     <lastmod>2014-01-02T00:00:00+00:00</lastmod>
     <xhtml:link
@@ -117,19 +247,6 @@
                 rel="alternate"
                 hreflang="en"
                 href="https://runzhen.github.io/en/posts/zone-highmem/"
-                />
-  </url><url>
-    <loc>https://runzhen.github.io/zh/categories/</loc>
-    <lastmod>2014-01-02T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="zh-CN"
-                href="https://runzhen.github.io/zh/categories/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
-                href="https://runzhen.github.io/en/categories/"
                 />
   </url><url>
     <loc>https://runzhen.github.io/zh/tags/kvm/</loc>

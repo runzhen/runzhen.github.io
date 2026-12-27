@@ -14,11 +14,12 @@
     <lastBuildDate>Sat, 05 Nov 2022 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://runzhen.github.io/en/tags/hackintosh/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Play with Hackintosh!</title>
+      <title>Play with Hackintosh</title>
       <link>https://runzhen.github.io/en/posts/hackintosh/</link>
       <pubDate>Sat, 05 Nov 2022 00:00:00 +0000</pubDate>
       <guid>https://runzhen.github.io/en/posts/hackintosh/</guid>
       <description>&lt;p&gt;&lt;img loading=&#34;lazy&#34; src=&#34;https://runzhen.github.io/image/2022/hackintosh1.png&#34;&gt;&lt;/p&gt;
+&lt;p&gt;It all started because the desktop at home has had Windows, Linux, and ESXi installed on it, but never MacOS. With nothing better to do, why not&amp;hellip;&lt;/p&gt;
 &lt;p&gt;Hardware&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;CPU: i7-9700k&lt;/li&gt;
@@ -26,8 +27,7 @@
 &lt;li&gt;Motherboard: MSI B365M Pro-VDH&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;The Hackintosh image is 黑果小兵&amp;rsquo;s (Daliansky&amp;rsquo;s) Monterey 12.6, &lt;a href=&#34;https://mp.weixin.qq.com/s/TvdwuTv4-joprP1Y56WDPQ&#34;&gt;download link&lt;/a&gt;. I won&amp;rsquo;t go into the installation process; there&amp;rsquo;s plenty of material online.&lt;/p&gt;
-&lt;p&gt;After installation, the biggest problem was that the GPU showed only 14 MB of VRAM, meaning macOS wasn&amp;rsquo;t driving the CPU&amp;rsquo;s integrated graphics properly, so config.plist had to be modified.&lt;/p&gt;
-&lt;p&gt;These are problems most people run into when installing a Hackintosh, and there are many tutorials online telling you to change the value of &lt;code&gt;AAPL,ig-platform-id&lt;/code&gt; to &lt;code&gt;07009B3E&lt;/code&gt;, along with a series of other parameters. The problem was that even after following their settings, the GPU still didn&amp;rsquo;t work properly.&lt;/p&gt;</description>
+&lt;p&gt;After installation, the biggest problem was that the GPU showed only 14 MB of VRAM, meaning macOS wasn&amp;rsquo;t driving the CPU&amp;rsquo;s integrated graphics properly, so config.plist had to be modified.&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>
